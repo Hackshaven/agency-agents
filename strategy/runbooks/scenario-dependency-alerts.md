@@ -75,19 +75,20 @@ entries:
     advisory: GHSA-xxxx-xxxx-xxxx
     package: {ecosystem: npm, name: vite, manifest: pnpm-lock.yaml}
     reason: tolerable_risk
+    vulnerable_path: "vite dev server file serving"
+    search:
+      - "vite.config.ts:12: server block sets no host"
+      - "vite dev|vite serve|--host in Dockerfile, deploy/, .github/: 0 hits"
     comment: "Dev server only, bound to localhost (vite.config.ts:12); not in the build output. Revisit if server.host changes or 2027-02-20. Details: PR #{pr}, Proposed dismissals §1"
     rationale: |
       The advisory affects the dev server's file serving. The config sets no server.host, so the
       server binds to localhost. A search of Dockerfile, deploy/, and CI found no use of the dev server.
-    evidence:
-      - "vite.config.ts:12: server block sets no host"
-      - "search 'vite dev|vite serve|--host' in Dockerfile, deploy/, .github/: 0 hits"
     revisit: ["server.host set", "2027-02-20"]
     critic: UPHELD
     proposed: 2026-11-20
 ```
 
-The file holds dismissals only, under `entries:`, in this shape. The lead session assembles it from the Triager's UPHELD proposals and adds `critic: UPHELD`. Open alerts, FIX-SEPARATE groups, and watch conditions for alerts with no fix belong in the PR body and the digest, not here. The scripts below read this shape and nothing else.
+The file holds dismissals only, under `entries:`, in this shape: each entry is the Triager's Dismissal Proposal as the critic upheld it, plus `critic` and `proposed`. The lead session adds `critic: UPHELD` after the critic answers. Open alerts, FIX-SEPARATE groups, and watch conditions for alerts with no fix belong in the PR body and the digest, not here. The scripts below read this shape and nothing else.
 
 A comment cites the PR as `PR #{pr}`, because the number doesn't exist yet when the Triager writes it. The apply script fills it in and checks the 280-character limit again, so write comments at 276 characters or fewer.
 
