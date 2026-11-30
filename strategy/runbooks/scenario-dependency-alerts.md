@@ -237,12 +237,28 @@ permissions:
   contents: write   # state/ in this repo
   issues: write     # the digest comment in this repo
 jobs:
+  token:            # stays idle, without failing, until the secret exists
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.t.outputs.ready }}
+    steps:
+      - id: t
+        env:
+          T: ${{ secrets.ALERTS_READ_TOKEN }}
+        run: |
+          if [ -n "$T" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::ALERTS_READ_TOKEN isn't set, so the detector is idle"; fi
   detect:
+    needs: token
+    if: needs.token.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5   # the runner's system Python may refuse pip installs
+        with:
+          python-version: "3.12"
       - run: pip install pyyaml==6.0.2
-      - run: python3 scripts/detect.py
+      - run: python scripts/detect.py
         env:
           ALERTS_TOKEN: ${{ secrets.ALERTS_READ_TOKEN }}
           GH_TOKEN: ${{ github.token }}
