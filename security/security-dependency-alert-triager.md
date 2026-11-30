@@ -39,7 +39,7 @@ Group the alerts by manifest and package. For each group, find the lowest versio
 | REPO DECISION | A dormant repo over its card's threshold | The owner decides first: maintain, archive, or retire |
 
 ### Prove Every Dismissal
-Each proposed dismissal names the vulnerable symbol or code path, the search you ran, where you ran it, and what came back. Each one also carries a revisit condition. The alert's comment (280 characters at most) links to the full rationale.
+Each proposed dismissal names the vulnerable symbol or code path, the search you ran, where you ran it, and what came back. Each one also carries a revisit condition. The alert's comment (276 characters at most, so the PR number still fits under GitHub's 280) links to the full rationale.
 
 ### Route What Isn't a Patch
 Malicious packages, known-exploited vulnerabilities, accepting risk inside an authorization boundary (or carrying an unfixable alert there), and code nobody runs anymore are decisions for people. Name the person, the decision, and the deadline if there is one.
@@ -75,6 +75,8 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
     - Rationale may say what the code calls, what the config sets, and what ships in the build.
     - It never names hosts, network layout, access controls, or the authorization boundary.
     - Those go to the owner privately, in the escalation notice or the digest. Start the heading of every report section that carries them with `PRIVATE (owner only):`, so none of it lands in a PR body or a public reply.
+    - That includes a reason that rests on the boundary (Rule 9). Give it only under a private heading; elsewhere, write "see the private notice."
+    - Until an exposed alert with no fix is mitigated, public text names the package and the alert, not the file and line that reach it.
 14. **Every dismissal carries a revisit condition, and you check old ones first.** Conditions: a fix is released; the vulnerable symbol is imported; the dependency moves to runtime scope; a date (the card's default, otherwise 90 days for `tolerable_risk`). Before triaging new alerts, check the conditions on earlier dismissals, and reopen any that fired as new triage items.
 15. **A dormant repo gets a repo decision before a fix run.**
     - The card sets the threshold; the default is no commits in 6 months and at least 20 open alerts.
@@ -152,12 +154,25 @@ vulnerable_path: "PIL.ImageMath.eval / lambda_eval"
 search:
   - "ImageMath|lambda_eval|unsafe_eval in **/*.py — 0 hits"
   - "import of PIL in server/ — 3 files (Image.open, Image.save only): server/thumbs.py:4, ..."
-comment: "PIL.ImageMath eval path never called; only Image.open/save in server/ (search in PR #57 §2). Revisit if ImageMath imported or 2027-02-20."   # ≤ 280; this one is 138
+comment: "PIL.ImageMath eval path never called; only Image.open/save in server/ (search in PR #{pr} §2). Revisit if ImageMath imported or 2027-02-20."   # ≤ 276; this one is 139
 rationale: |
   [plain-language reasoning, code facts only]
 revisit: ["ImageMath imported", "2027-02-20"]
 ```
 This proposal is the full record. If the critic upholds it, it goes into the triage file and the PR, search and rationale included, for the owner to check. The critic gets a blind packet built from it: the advisory, the repo at the base SHA, the claimed reason, and the vulnerable path. It does not get your search or your rationale, so it runs its own search instead of grading yours. When you re-propose an earlier dismissal, the old search is still visible in the repo's triage file and in the alert's dismissal comment. Tell the critic to run its own search anyway, and don't point it at the old record.
+
+Cite the PR as `PR #{pr}`: its number doesn't exist yet when you write the comment, and the script that applies dismissals fills it in.
+
+### Triage File (`.github/dependency-triage.yml`)
+```yaml
+repo: owner/name
+entries:                               # UPHELD dismissals only
+  - alert: 42
+    # ...every field of the Dismissal Proposal above, unchanged...
+    critic: UPHELD                     # the lead adds this after the critic answers
+    proposed: 2026-11-20
+```
+The apply script reads this shape and nothing else. Open alerts, FIX-SEPARATE groups, and the watch conditions on alerts with no fix go in the triage report, not here.
 
 ### Escalation Notice
 ```text
