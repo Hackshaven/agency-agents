@@ -152,6 +152,8 @@ Step 4: Review (Code Reviewer)
 Step 5: Open the PR (lead session)
 ├── Push the branch; one PR per repo, labeled security-batch, owner requested as reviewer;
 │   never auto-merge
+├── Alert numbers written as #N link to the repo's issues and PRs, not to alerts: rewrite each
+│   as a link to its alert (/security/dependabot/N) before opening the PR
 └── Status block and escalation notices → one comment on the digest issue, never in the PR
     or the repo's own issues
 
@@ -438,6 +440,7 @@ sys.exit(1 if stops else 0)
 | An unfixable alert inside a boundary sits open with no record | It's an escalation for a POA&M item, not a NO-FIX |
 | A dormant repo eats a large fix run | The repo decision comes first; only escalations get work until the owner answers |
 | The PR hides a breaking upgrade among easy ones | Majors are FIX-SEPARATE by default; broken groups are dropped, not forced |
+| `#16` in a PR body links to PR 16, not to alert 16 | The lead rewrites alert numbers as links to the alerts before opening the PR |
 | The PR body names a host or the boundary | Code facts only in public text; report sections that carry deployment facts are headed `PRIVATE (owner only):` and go to the digest |
 
 ## Install
