@@ -88,7 +88,7 @@ entries:
     proposed: 2026-11-20
 ```
 
-The file holds dismissals only, under `entries:`, in this shape: each entry is the Triager's Dismissal Proposal as the critic upheld it, plus `critic` and `proposed`. The lead session adds `critic: UPHELD` after the critic answers. Open alerts, FIX-SEPARATE groups, and watch conditions for alerts with no fix belong in the PR body and the digest, not here. The scripts below read this shape and nothing else.
+The file holds dismissals only, under `entries:`, in this shape: each entry is the Triager's Dismissal Proposal plus `critic` and `proposed`. The Triager writes `critic: PENDING`; when the critic answers, the lead sets it to `UPHELD` or drops the entry. Open alerts, FIX-SEPARATE groups, and watch conditions for alerts with no fix belong in the PR body and the digest, not here. The scripts below read this shape and nothing else.
 
 A comment cites the PR as `PR #{pr}`, because the number doesn't exist yet when the Triager writes it. The apply script fills it in and checks the 280-character limit again, so write comments at 276 characters or fewer.
 
