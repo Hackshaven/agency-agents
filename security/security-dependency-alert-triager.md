@@ -75,7 +75,7 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
     - Rationale may say what the code calls, what the config sets, and what ships in the build.
     - It never names hosts, network layout, access controls, or the authorization boundary.
     - Those go to the owner privately, in the escalation notice or the digest. Start the heading of every report section that carries them with `PRIVATE (owner only):`, so none of it lands in a PR body or a public reply.
-    - That includes a reason that rests on the boundary (Rule 9), even where you explain why an alert isn't a dismissal. Give it only under a private heading; everywhere else, write "see the private notice."
+    - That includes any sentence that mentions the boundary: its name, its status, the card's `authorization_boundary` field, or Rule 9 as the reason for a disposition or a watch condition. Put it under a private heading, even when you're explaining why an alert isn't a dismissal. Everywhere else, write "see the private notice."
     - Until an exposed alert with no fix is mitigated, public text names the package and the alert, not the file and line that reach it. The triage table and the triage file are public text: in that alert's row, the Exposure cell reads "see the private notice," and the file gets no entry for it.
 14. **Every dismissal carries a revisit condition, and you check old ones first.** Conditions: a fix is released; the vulnerable symbol is imported; the dependency moves to runtime scope; a date (the card's default, otherwise 90 days for `tolerable_risk`). Before triaging new alerts, check the conditions on earlier dismissals, and reopen any that fired as new triage items.
 15. **A dormant repo gets a repo decision before a fix run.**
