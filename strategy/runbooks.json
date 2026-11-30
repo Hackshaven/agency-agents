@@ -423,6 +423,49 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "dependency-alerts",
+      "title": "Dependency Alert Response",
+      "mode": "NEXUS-Micro",
+      "duration": "Standing; a run per repo when its alerts change",
+      "summary": "Works a repo's dependency vulnerability alerts down to one pull request: the Triager groups alerts into upgrades and gives each one a disposition, a blind critic checks every proposed dismissal, the Remediation Engineer applies the fixes and proves every copy moved, and the owner's merge approves both. Malware, known-exploited vulnerabilities, risk inside an authorization boundary, and dormant repos go to people.",
+      "doc": "strategy/runbooks/scenario-dependency-alerts.md",
+      "roster": [
+        {
+          "group": "Every run",
+          "activation": "each repo run",
+          "agents": [
+            "security-dependency-alert-triager",
+            "engineering-dependency-remediation-engineer",
+            "engineering-code-reviewer"
+          ]
+        },
+        {
+          "group": "Critic",
+          "activation": "when dismissals are proposed",
+          "agents": [
+            "security-appsec-engineer"
+          ]
+        },
+        {
+          "group": "When flagged",
+          "activation": "malware, leaked credentials, known exploitation, or an authorization boundary",
+          "agents": [
+            "security-incident-responder",
+            "security-secrets-credential-engineer",
+            "security-threat-intelligence-analyst",
+            "specialized-fedramp-rmf-compliance"
+          ]
+        },
+        {
+          "group": "Setup",
+          "activation": "once per organization",
+          "agents": [
+            "engineering-devops-automator"
+          ]
+        }
+      ]
     }
   ]
 }
