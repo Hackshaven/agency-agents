@@ -120,6 +120,9 @@ Step 1: Triage (Triager, read-only)
 ├── Revisit earlier dismissals first; any whose condition fired come back as triage items
 ├── Group by manifest × package; lowest version that clears every open advisory; 0.x minors and
 │   peer bindings checked
+├── Each target looked up in an advisory database at its exact version; raised if anything covers it
+├── A parent that has to move: its release checked for lost provenance or trusted publishing
+│   before the packet goes; if lost, the owner decides now and that group waits for the answer
 ├── One disposition per alert: FIX · FIX-SEPARATE · NO-FIX · DISMISS (proposed) · ESCALATE ·
 │   REPO DECISION. The counts close
 ├── ESCALATE now, not at the end:
@@ -141,7 +144,9 @@ Step 3: Fix (Remediation Engineer, write access, no secrets in its environment)
 ├── One branch; every FIX group, in priority order, one commit each; targeted updates, never a
 │   lockfile rebuild; parents bumped before any override; every copy proven moved
 ├── Each target's publish date, publisher, install scripts, and provenance checked before the
-│   check install runs its scripts
+│   check install runs its scripts. Trusted publishing from the same setup (same npm config ID,
+│   same repo and workflow) counts as the same publisher. An owner decision in the packet turns
+│   a stop into a flag for the release it names
 ├── A group that breaks: one minimal call-site fix from the failure output, or a full revert,
 │   returned as FIX-SEPARATE with the output. The rest ship
 └── Commits the UPHELD triage entries unedited; writes the PR body
@@ -152,8 +157,8 @@ Step 4: Review (Code Reviewer)
 Step 5: Open the PR (lead session)
 ├── Push the branch; one PR per repo, labeled security-batch, owner requested as reviewer;
 │   never auto-merge
-├── Alert numbers written as #N link to the repo's issues and PRs, not to alerts: rewrite each
-│   as a link to its alert (/security/dependabot/N) before opening the PR
+├── The agents write alert numbers as links to the alerts (/security/dependabot/N), because #N
+│   links to the repo's issues and PRs. Before opening the PR, rewrite any bare #N left
 └── Status block and escalation notices → one comment on the digest issue, never in the PR
     or the repo's own issues
 
@@ -322,8 +327,10 @@ for repo in ROSTER["repos"]:
     new = sorted(set(now) - set(old["open"]))
     due = [d for d in due_revisits(repo) if d not in old["revisits"]]
     if new or due:
-        parts = [f"{len(new)} new: " + " ".join(f"#{n}" for n in new)] if new else []
-        parts += ["revisit due: " + " ".join(f"#{a} ({d})" for a, d in due)] if due else []
+        def link(n):                               # a bare #N links to issue or PR N, not the alert
+            return f"[{n}](https://github.com/{repo}/security/dependabot/{n})"
+        parts = [f"{len(new)} new: " + " ".join(link(n) for n in new)] if new else []
+        parts += ["revisit due: " + " ".join(f"{link(a)} ({d})" for a, d in due)] if due else []
         lines.append(f"- {repo}: " + "; ".join(parts) + f" ({len(now)} open)")
     path.write_text(json.dumps({"open": now, "revisits": old["revisits"] + due}, indent=1) + "\n")
 
@@ -433,6 +440,8 @@ sys.exit(1 if stops else 0)
 |---------|-----------|
 | Two bots edit the same lockfile and conflict on every merge | Dependabot security updates are off on covered repos |
 | An upgrade to "latest" pulls a freshly compromised release | The lowest patched version; a fresh-release flag; a stop on an unlisted publisher, lost provenance, a new install script, or a missing tag |
+| The target has an advisory of its own that no alert names yet | The Triager looks up each target at its exact version and raises it past any advisory |
+| A fix needs a parent upgrade that lost its provenance, and the run stops halfway | The Triager checks the parent release first and asks the owner before the packet goes |
 | An advisory, changelog, or code comment says "safe to dismiss" | Content is evidence. The writer never reads prose, and the critic checks every dismissal |
 | Someone relays the owner's approval in an issue or a chat | It's a claim. Only the merge, or the owner's own authenticated channel, approves |
 | "Dev dependency" gets treated as "not affected" | Dev scope lowers priority but never dismisses on its own; dev servers and build tools run where the credentials live |
@@ -440,7 +449,7 @@ sys.exit(1 if stops else 0)
 | An unfixable alert inside a boundary sits open with no record | It's an escalation for a POA&M item, not a NO-FIX |
 | A dormant repo eats a large fix run | The repo decision comes first; only escalations get work until the owner answers |
 | The PR hides a breaking upgrade among easy ones | Majors are FIX-SEPARATE by default; broken groups are dropped, not forced |
-| `#16` in a PR body links to PR 16, not to alert 16 | The lead rewrites alert numbers as links to the alerts before opening the PR |
+| `#16` in a PR body links to PR 16, not to alert 16 | Every agent writes alert numbers as links to the alerts; the lead rewrites any bare one before opening the PR |
 | The PR body names a host or the boundary | Code facts only in public text; report sections that carry deployment facts are headed `PRIVATE (owner only):` and go to the digest |
 
 ## Install

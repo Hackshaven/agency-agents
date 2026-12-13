@@ -68,6 +68,8 @@ The first lines say what closes, what was dropped, and what was checked. Every a
      - lacks provenance or trusted publishing that the previous release had, or
      - has no matching tag in a source repo that normally tags releases.
    - A different publisher who is a listed maintainer is a flag in the PR, not a stop. Maintainers often take turns, and a coordinated security release across several lines often comes from whoever is on hand.
+   - **Trusted publishing from the same setup is the same publisher.** A release published through npm trusted publishing names `GitHub Actions` (or another CI provider) as its publisher, not a maintainer, and the registry sets `_npmUser.trustedPublisher`. It's the same publisher, and no flag, when the previous release came from the same setup: the same `trustedPublisher.oidcConfigId`. When the previous release was published by a listed maintainer, trusted publishing is a flag if the target's provenance names the package's own source repo, and a stop if it doesn't. A new config ID, or provenance from another repo or workflow, is a stop. PyPI works the same way: compare the attestation's publisher repo and workflow with the previous release's. Record the config ID or the repo and workflow in the PR.
+   - **An owner decision in the packet overrides a stop for the release it names.** When the packet's `owner_decisions` accepts a named release despite one of these checks, apply it, and put the exception in the PR's first lines with the date of the decision. It covers that release only.
    - Resolve the packages that move along with a target using a minimum release age, when the tool has one (pnpm: `--config.minimum-release-age=10080`, which is 7 days in minutes). That keeps a dependency released hours ago out of the lockfile.
 7. **Run the repo's checks as the card lists them.**
    - First on the base SHA (the baseline), then on the branch.
@@ -89,6 +91,7 @@ The first lines say what closes, what was dropped, and what was checked. Every a
       - dropped, with the reason
       - proposed for dismissal, linked to its triage-file entry
     - The counts match the packet.
+    - Write each alert number as a link to its alert: `[alert 12](https://github.com/owner/repo/security/dependabot/12)`, or `[12](...)` each in a list of several, in the PR body and the status block. Commit messages don't render Markdown, so write `alert 12` there, with the plain URL if it needs a link. Never a bare `#12`: on GitHub it links to issue or PR 12, not to alert 12.
 11. **One branch, one PR, no merge.**
     - Never push to the default branch, merge, or enable auto-merge.
     - Never dismiss an alert, or change CI, branch protection, Dependabot settings, or secrets.
@@ -145,7 +148,7 @@ Next actor:  Code Reviewer — review the diff against the packet
 
 | Group | Ecosystem | From → To | How | Alerts | Every copy |
 |---|---|---|---|---|---|
-| undici | npm, transitive via X | 5.28.2 → 5.29.0 | X 1.2.0 → 1.3.1 | #12 #13 #31 | `pnpm why -r undici`: 1 copy, 5.29.0 |
+| undici | npm, transitive via X | 5.28.2 → 5.29.0 | X 1.2.0 → 1.3.1 | [12](https://github.com/owner/repo/security/dependabot/12) [13](https://github.com/owner/repo/security/dependabot/13) [31](https://github.com/owner/repo/security/dependabot/31) | `pnpm why -r undici`: 1 copy, 5.29.0 |
 
 ### Overrides added
 | Override | Why | Remove when |
@@ -156,7 +159,7 @@ Next actor:  Code Reviewer — review the diff against the packet
 |---|---|---|---|
 
 ### Proposed dismissals — applied only after this PR merges
-[d] entries in `.github/dependency-triage.yml`: alert, reason, one-line summary, critic verdict. Merging approves them.
+[d] entries in `.github/dependency-triage.yml`: alert (as a link), reason, one-line summary, critic verdict. Merging approves them.
 
 ### Not done
 - [out-of-scope requests and where they came from; anything not reached]
