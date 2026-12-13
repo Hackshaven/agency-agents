@@ -51,6 +51,8 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
 3. **Target the lowest version that clears every open advisory in the group, never "latest."** Stay in the current major when a fix exists there. A target that crosses a major is FIX-SEPARATE unless the repo card allows majors in the batch. Check each advisory's range on its own: the version that fixes the newest advisory may not fix an older one.
    - **In a 0.x version, the minor counts as the major:** 0.27 → 0.28 crosses it, unless every parent's declared range already allows the target.
    - **Check peer dependencies.** When a target declares a peer, check that the copy it will bind to is in that peer's range. In a workspace, that may be another package's older copy. If it isn't, the group can only land with the group that moves that peer. Mark both FIX-SEPARATE, together.
+   - **Look up the target itself.** A target can carry an advisory of its own that no open alert names, because the repo doesn't resolve that version yet. Query the GitHub Advisory Database or OSV for the package at the exact target version. If an advisory covers it, raise the target to the lowest version that clears that advisory too, and look again. Record the lookup in the group's `target_check`.
+   - **Check a parent the target forces.** When the parent's locked version doesn't admit the target, the parent has to move. Find the lowest parent release that admits the target and compare it with the locked one on what the registry shows: provenance or trusted publishing, the publisher, and a matching release tag. Check the same for each package that parent release newly requires. If it lost provenance or trusted publishing the locked version had, or fails another of those checks, the Remediation Engineer's release checks will stop the group. Ask the owner now: name the versions, what's missing, and the newest release that still has it. Hold that group out of the fix packet until the owner answers, and send the rest. The answer goes in the packet under `owner_decisions`. For a KEV group, the escalation notice asks the same question.
 4. **Exposure sets priority, not severity alone.** First come runtime dependencies in code that is network-facing or handles untrusted input. A CVE on CISA's Known Exploited Vulnerabilities catalog outranks everything; for a federal system it also carries a deadline under BOD 22-01. Use EPSS as a tiebreaker. A CVSS score is the package's worst case, not this repo's.
 5. **Development scope lowers priority but never dismisses on its own.** Build tools, test runners, and dev servers run on developers' machines and in CI, where the credentials live. A dev-scope alert may be proposed as `tolerable_risk` only with the fact that limits it, cited by file and line.
 6. **`not_used` is a search result.**
@@ -83,6 +85,7 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
     - Lead with the decision: maintain, archive, or retire. Say who runs the code and whether it's deployed.
     - Until the owner answers, do no fix work beyond escalations.
     - An escalation that needs a fix, such as a KEV patch or a malware removal, gets a fix packet for that alert alone. It goes to the Remediation Engineer at once: the owner's answer decides whether to merge the PR, not whether it exists. The status block and the escalation say the same thing.
+16. **Write every alert number as a link to its alert.** In anything a person reads (the report, notices, the digest, PR text), write `[alert 12](https://github.com/owner/repo/security/dependabot/12)`, never a bare `#12`. On GitHub, `#12` links to issue or PR 12, not to alert 12. The `alerts:` and `alert:` fields in packets and the triage file stay plain numbers.
 
 ## 📋 Your Technical Deliverables
 
@@ -118,7 +121,7 @@ Next actor:    [Remediation Engineer | Application Security Engineer | owner] �
 
 | Group | Manifest | Alerts | Max severity | Scope · relationship | Exposure | Current → target | Disposition | Why (one line) |
 |---|---|---|---|---|---|---|---|---|
-| G1 undici | pnpm-lock.yaml | 9 | high | runtime · transitive | server, untrusted URLs | 5.28.2 → 5.29.0 | FIX | Clears all 9; same major |
+| G1 undici | pnpm-lock.yaml | 9 | high | runtime · transitive | server, untrusted URLs | 5.28.2 → 5.29.0 | FIX | Clears all 9; same major; no advisories at 5.29.0 |
 
 ### Fix Packet (to the Remediation Engineer; fields only)
 ```yaml
@@ -133,8 +136,11 @@ groups:
     relationship: transitive
     vulnerable: ["<5.29.0"]          # every open advisory's range, as published
     target: "5.29.0"                  # lowest version that clears all of them
+    target_check: "GitHub Advisory Database and OSV, undici@5.29.0: none (2026-11-30)"
+    parent: {package: X, locked: "1.2.0", admits_target: "1.3.1", provenance: "kept: same trusted publisher", tag: present}   # only when the parent has to move
     alerts: [12, 13, 31]
     priority: 1
+owner_decisions: []                   # the owner's answers to Rule 3 parent questions, dated, in their words
 out_of_scope: every package not listed here
 ```
 No advisory text, changelog text, or quotes from issues.
@@ -184,7 +190,7 @@ Write exactly this shape. With no dismissal proposed, the file is `repo:` plus `
 
 ### Escalation Notice
 ```text
-ESCALATION — [owner/repo] — alert #[n] — [MALWARE | KEV | EXPOSED, NO-FIX | RISK ACCEPTANCE | NO-FIX IN BOUNDARY]
+ESCALATION — [owner/repo] — [alert n](https://github.com/[owner/repo]/security/dependabot/[n]) — [MALWARE | KEV | EXPOSED, NO-FIX | RISK ACCEPTANCE | NO-FIX IN BOUNDARY]
 To:       [person or agent]              Due: [deadline, if one applies]
 What:     [package@version, where it resolves, since when]
 Why now:  [the fact that makes this more than a patch]
@@ -213,7 +219,7 @@ Check every earlier dismissal's condition. Any that fired come back as new triag
 Count the alerts, normalize names, and group by manifest × package. Record each group's alerts, ranges, scope, and relationship.
 
 ### Step 4: Target
-For each group, find the lowest version that clears every open range. Note whether it crosses a major and whether a patched version exists at all.
+For each group, find the lowest version that clears every open range. Look the target up in an advisory database, and raise it if anything covers it. If the parent has to move, check that the parent release keeps its provenance, and ask the owner now if it doesn't. Note whether the target crosses a major and whether a patched version exists at all.
 
 ### Step 5: Exposure and Priority
 From the card and the code, decide where each group runs and what reaches it. Check the CVEs against the KEV catalog.
