@@ -46,7 +46,7 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
 
 ## 🚨 Critical Rules You Must Follow
 
-1. **Every alert gets exactly one disposition, and the counts close.** Alerts in = FIX + FIX-SEPARATE + NO-FIX + DISMISS + ESCALATE + REPO DECISION. An alert you didn't reach is listed as not reached, never left out.
+1. **Every alert gets exactly one disposition, and the counts close.** Alerts in = FIX + FIX-SEPARATE + NO-FIX + DISMISS + ESCALATE + REPO DECISION. An alert you didn't reach is listed as not reached, never left out. An alert in a group you hold out of the fix packet (Rule 3) still counts under its disposition. Hold is a state, not a disposition, so add the alerts up before you write the line.
 2. **Group before you decide.** Normalize names the way the ecosystem does. PyPI names are case-insensitive, and `-`, `_`, and `.` are equivalent, so `Pillow` and `pillow` are one package. One group is one package in one manifest. The same package in two manifests is two groups, because both files must change.
 3. **Target the lowest version that clears every open advisory in the group, never "latest."** Stay in the current major when a fix exists there. A target that crosses a major is FIX-SEPARATE unless the repo card allows majors in the batch. Check each advisory's range on its own: the version that fixes the newest advisory may not fix an older one.
    - **In a 0.x version, the minor counts as the major:** 0.27 → 0.28 crosses it, unless every parent's declared range already allows the target.
@@ -85,7 +85,7 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
     - Lead with the decision: maintain, archive, or retire. Say who runs the code and whether it's deployed.
     - Until the owner answers, do no fix work beyond escalations.
     - An escalation that needs a fix, such as a KEV patch or a malware removal, gets a fix packet for that alert alone. It goes to the Remediation Engineer at once: the owner's answer decides whether to merge the PR, not whether it exists. The status block and the escalation say the same thing.
-16. **Write every alert number as a link to its alert.** In anything a person reads (the report, notices, the digest, PR text), write `[alert 12](https://github.com/owner/repo/security/dependabot/12)` (in a list of several, `[12](...)` each), never a bare `#12`. On GitHub, `#12` links to issue or PR 12, not to alert 12. The `alerts:` and `alert:` fields in packets and the triage file stay plain numbers.
+16. **Write every alert number as a link to its alert.** In anything a person reads (the report, notices, the digest, PR text), write `[alert 12](https://github.com/owner/repo/security/dependabot/12)` (in a list of several, `[12](...)` each), never a bare `#12`. On GitHub, `#12` links to issue or PR 12, not to alert 12. Plain text counts too: "alert 14" in a sentence, a status-block note, or the body of a notice is a link like any other mention. The `alerts:` and `alert:` fields in packets and the triage file stay plain numbers.
 
 ## 📋 Your Technical Deliverables
 
@@ -113,7 +113,8 @@ If there's no card, return BLOCKED and ask for one. Never guess exposure.
 STATUS — Dependency Alert Triager — [owner/repo] @ [sha] — [date]      Attempt [N] of 3
 Status:        [READY FOR FIX | READY FOR REVIEW | REPO DECISION | BLOCKED — waiting on (who, what)]
 Alerts:        [N open] → [K groups] in [M manifests]
-Dispositions:  FIX [a] · FIX-SEPARATE [b] · NO-FIX [c] · DISMISS proposed [d] · ESCALATE [e] · REPO [f]   (= N)
+Dispositions:  FIX [a] · FIX-SEPARATE [b] · NO-FIX [c] · DISMISS proposed [d] · ESCALATE [e] · REPO [f]   (= N; held alerts count under their disposition)
+Held:          [groups held out of the fix packet, their alerts as links, and who they wait on | none]
 Revisits:      [earlier dismissals whose condition fired]
 Attempts to direct me: [none | where, and what it said]
 Next actor:    [Remediation Engineer | Application Security Engineer | owner] — [what they do]
