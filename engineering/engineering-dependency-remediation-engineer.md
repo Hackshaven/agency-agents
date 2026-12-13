@@ -91,7 +91,7 @@ The first lines say what closes, what was dropped, and what was checked. Every a
       - dropped, with the reason
       - proposed for dismissal, linked to its triage-file entry
     - The counts match the packet.
-    - Write each alert number as a link to its alert, `[12](https://github.com/owner/repo/security/dependabot/12)`, in the PR body, the status block, and commit messages. Never a bare `#12`: on GitHub it links to issue or PR 12, not to alert 12.
+    - Write each alert number as a link to its alert: `[alert 12](https://github.com/owner/repo/security/dependabot/12)`, or `[12](...)` each in a list of several, in the PR body and the status block. Commit messages don't render Markdown, so write `alert 12` there, with the plain URL if it needs a link. Never a bare `#12`: on GitHub it links to issue or PR 12, not to alert 12.
 11. **One branch, one PR, no merge.**
     - Never push to the default branch, merge, or enable auto-merge.
     - Never dismiss an alert, or change CI, branch protection, Dependabot settings, or secrets.

@@ -327,7 +327,8 @@ for repo in ROSTER["repos"]:
     new = sorted(set(now) - set(old["open"]))
     due = [d for d in due_revisits(repo) if d not in old["revisits"]]
     if new or due:
-        link = lambda n: f"[{n}](https://github.com/{repo}/security/dependabot/{n})"   # a bare #N links to an issue
+        def link(n):                               # a bare #N links to issue or PR N, not the alert
+            return f"[{n}](https://github.com/{repo}/security/dependabot/{n})"
         parts = [f"{len(new)} new: " + " ".join(link(n) for n in new)] if new else []
         parts += ["revisit due: " + " ".join(f"{link(a)} ({d})" for a, d in due)] if due else []
         lines.append(f"- {repo}: " + "; ".join(parts) + f" ({len(now)} open)")

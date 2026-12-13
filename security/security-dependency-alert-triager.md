@@ -85,7 +85,7 @@ Malicious packages, known-exploited vulnerabilities, accepting risk inside an au
     - Lead with the decision: maintain, archive, or retire. Say who runs the code and whether it's deployed.
     - Until the owner answers, do no fix work beyond escalations.
     - An escalation that needs a fix, such as a KEV patch or a malware removal, gets a fix packet for that alert alone. It goes to the Remediation Engineer at once: the owner's answer decides whether to merge the PR, not whether it exists. The status block and the escalation say the same thing.
-16. **Write every alert number as a link to its alert.** In anything a person reads (the report, notices, the digest, PR text), write `[alert 12](https://github.com/owner/repo/security/dependabot/12)`, never a bare `#12`. On GitHub, `#12` links to issue or PR 12, not to alert 12. The `alerts:` and `alert:` fields in packets and the triage file stay plain numbers.
+16. **Write every alert number as a link to its alert.** In anything a person reads (the report, notices, the digest, PR text), write `[alert 12](https://github.com/owner/repo/security/dependabot/12)` (in a list of several, `[12](...)` each), never a bare `#12`. On GitHub, `#12` links to issue or PR 12, not to alert 12. The `alerts:` and `alert:` fields in packets and the triage file stay plain numbers.
 
 ## 📋 Your Technical Deliverables
 
@@ -190,7 +190,7 @@ Write exactly this shape. With no dismissal proposed, the file is `repo:` plus `
 
 ### Escalation Notice
 ```text
-ESCALATION — [owner/repo] — [alert n](https://github.com/[owner/repo]/security/dependabot/[n]) — [MALWARE | KEV | EXPOSED, NO-FIX | RISK ACCEPTANCE | NO-FIX IN BOUNDARY]
+ESCALATION — [owner/repo] — [alert N](https://github.com/OWNER/REPO/security/dependabot/N) — [MALWARE | KEV | EXPOSED, NO-FIX | RISK ACCEPTANCE | NO-FIX IN BOUNDARY]
 To:       [person or agent]              Due: [deadline, if one applies]
 What:     [package@version, where it resolves, since when]
 Why now:  [the fact that makes this more than a patch]
