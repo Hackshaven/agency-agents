@@ -225,8 +225,8 @@ One routine per organization, like the ops repo.
 
 | Setting | Value |
 |---------|-------|
-| Repositories | The covered repos, the org's ops repo, and this repository (for the runbook and the agent files) |
-| Environment | One whose network reaches GitHub and the package registries. A default limited-network environment usually does |
+| Repositories | The covered repos, the org's ops repo, and this repository (for the runbook and the agent files). No others |
+| Environment | A dedicated one, with the setup script below, a network that reaches GitHub and the package registries, and no MCP servers |
 | Connectors | None. The run needs GitHub only |
 | Trigger | API only, no schedule: the detector decides when |
 | Notifications | On, so the owner hears when a run finishes |
@@ -235,7 +235,30 @@ When you add the API trigger, the routine shows a Fire URL and a token. Save the
 
 The detector sends one repo name as the run's text. That text reaches the session marked as untrusted, and the routine only acts on what its saved prompt names. The prompt below takes one thing from it: a repo name that matches `roster.yml`. A leaked token can start runs on roster repos and nothing else.
 
-Each run installs the team from this repository (subagent files are picked up mid-session), so a revised agent reaches the next run without a rebuild. The run's PR is under the owner's own account, so GitHub won't take the owner as its reviewer; the run assigns the owner instead. Cloud environments often can't reach cisa.gov, so the run reads CISA's own copy of the KEV catalog on GitHub.
+The run's PR is under the owner's own account, so GitHub won't take the owner as its reviewer; the run assigns the owner instead. Cloud environments often can't reach cisa.gov, so the run reads CISA's own copy of the KEV catalog on GitHub.
+
+A session loads its agent types only when it starts, so a run can't install the team for itself. The environment's setup script installs it before Claude starts. The environment keeps what the script installed for about two days, so a revised agent reaches the runs within about two days of merging. Edit the script to refresh it sooner. Keep the routine's repositories to the ones listed: a repo with its own `.claude/agents` that defines one of the team's names replaces the installed copy, read-only tools and all, and the run stops when it sees one.
+
+Environment setup script:
+
+```bash
+#!/bin/bash
+# Dependency alert team: install the runbook's roster as user subagents before Claude starts,
+# because a session reads its agent types only when it starts.
+set -euo pipefail
+src=$(mktemp -d)
+git clone -q --depth 1 -b hackshaven https://github.com/Hackshaven/agency-agents "$src"
+(cd "$src" && python3 -c 'import json, sys
+for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
+    if r["slug"] == sys.argv[1]: [print(a) for g in r["roster"] for a in g["agents"]]' dependency-alerts > team.txt \
+  && ./scripts/install.sh --tool claude-code --agents-file team.txt --no-interactive >/dev/null)
+rm -rf "$src"
+# The critic and the reviewer read advisory text and untrusted diffs, so they get read-only tools.
+ro() { grep -q '^tools:' "$1" || sed -i "0,/^name:/{/^name:/a tools: $2
+}" "$1"; }
+ro ~/.claude/agents/security-appsec-engineer.md "Read, Grep, Glob, WebFetch"
+ro ~/.claude/agents/engineering-code-reviewer.md "Read, Grep, Glob"
+```
 
 Cloud activation prompt (the routine's saved prompt; fill in the ops repo and the owner's GitHub login):
 
@@ -253,11 +276,14 @@ SETUP
 1. This session has clones of the agency-agents repository (the runbook and the agent files),
    [ops repo] (private: roster, cards, digest issue), and the covered repos. If the named repo
    has no clone here, stop and say so on the digest issue. Don't get it another way.
-2. Install the team from the agency-agents clone into ~/.claude/agents, as the runbook's
-   Install section says. In the installed copies, give the Application Security Engineer
-   "tools: Read, Grep, Glob, WebFetch" and the Code Reviewer "tools: Read, Grep, Glob". Check
-   that the Triager, Remediation Engineer, Code Reviewer, and Application Security Engineer
-   load as subagent types before you go on.
+2. The environment's setup script installs the team into ~/.claude/agents before the session
+   starts, because agent types load only then. Check that the Dependency Alert Triager,
+   Dependency Remediation Engineer, Code Reviewer, and Application Security Engineer are
+   available as subagent types, that the installed Application Security Engineer has
+   "tools: Read, Grep, Glob, WebFetch" and the Code Reviewer "tools: Read, Grep, Glob", and that
+   no clone in this session has a .claude/agents folder defining an agent with one of those
+   names (a project copy would replace the installed one). If any check fails, don't run the
+   team: say which check failed on the digest issue, and stop.
 3. Put the run's inputs in ~/run/, outside every clone:
    - alerts-open.json and alerts-dismissed.json, exported with gh api as in the runbook's
      Phase 1, step 2
