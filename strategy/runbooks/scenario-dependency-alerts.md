@@ -325,6 +325,9 @@ name: dependency-detector
 on:
   schedule: [{cron: "17 11 * * *"}]   # daily
   workflow_dispatch:
+concurrency:                 # one detector at a time, so two runs can't fire for the same news
+  group: dependency-detector
+  cancel-in-progress: false  # never cancel a run that may be starting team runs
 permissions:
   contents: write   # state/ in this repo
   issues: write     # the digest comment in this repo
@@ -346,6 +349,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # the branch tip once this run holds the lock, so it sees the last run's state
       - uses: actions/setup-python@v5   # the runner's system Python may refuse pip installs
         with:
           python-version: "3.12"
@@ -356,7 +361,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ROUTINE_FIRE_URL: ${{ secrets.ROUTINE_FIRE_URL }}       # unset: digest only, no team runs
           ROUTINE_FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
-      - run: |
+      - if: ${{ !cancelled() }}    # also after a failed detect step: keep the state of team runs already started
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/
@@ -369,12 +375,13 @@ jobs:
 
 When the routine's two secrets are set, each repo with news also gets one team run.
 """
-import base64, datetime, json, os, pathlib, subprocess, urllib.error, urllib.request
+import base64, datetime, http.client, json, os, pathlib, subprocess, sys, urllib.error, urllib.request
 import yaml
 
 ROSTER = yaml.safe_load(open("roster.yml", encoding="utf-8"))
 TODAY = datetime.date.today()
 STATE = pathlib.Path("state")
+PENDING = STATE / "pending-digest.md"            # a digest an earlier pass couldn't post
 FIRE_URL = os.environ.get("ROUTINE_FIRE_URL", "")
 FIRE_TOKEN = os.environ.get("ROUTINE_FIRE_TOKEN", "")
 
@@ -420,11 +427,15 @@ def fire(repo):
                  "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            url = json.loads(r.read() or b"{}").get("claude_code_session_url", "")
+            body = r.read()
     except urllib.error.HTTPError as e:
         return False, f"team run not started (HTTP {e.code}); the next pass tries again"
-    except (urllib.error.URLError, TimeoutError) as e:
-        return False, f"team run not started ({e}); the next pass tries again"
+    except (urllib.error.URLError, ConnectionError, TimeoutError, http.client.HTTPException) as e:
+        return False, f"no answer from the routine ({e or type(e).__name__}); the next pass tries again"
+    try:                                           # HTTP 200 means the session exists
+        url = json.loads(body or b"{}").get("claude_code_session_url", "")
+    except (ValueError, AttributeError):
+        url = ""
     return True, f"team run started {url}".rstrip()
 
 
@@ -434,9 +445,14 @@ for repo in ROSTER["repos"]:
     path = STATE / (repo.replace("/", "__") + ".json")
     first = not path.exists()
     old = {"open": [], "revisits": []} if first else json.loads(path.read_text())
-    now = open_alerts(repo)
+    try:
+        now = open_alerts(repo)
+        due = [d for d in due_revisits(repo) if d not in old["revisits"]]
+    except Exception as e:                         # one repo's failure mustn't stop the others
+        why = (getattr(e, "stderr", None) or str(e) or type(e).__name__).strip().splitlines()[0]
+        lines.append(f"- {repo}: couldn't read its alerts ({why}); the next pass tries again")
+        continue
     new = sorted(set(now) - set(old["open"]))
-    due = [d for d in due_revisits(repo) if d not in old["revisits"]]
     save = True
     if new or due:
         def link(n):                               # a bare #N links to issue or PR N, not the alert
@@ -453,13 +469,20 @@ for repo in ROSTER["repos"]:
     if save:
         path.write_text(json.dumps({"open": now, "revisits": old["revisits"] + due}, indent=1) + "\n")
 
-if lines:
-    subprocess.run(["gh", "issue", "comment", str(ROSTER["digest_issue"]),
-                    "--repo", os.environ["GITHUB_REPOSITORY"],
-                    "--body", f"Detector {TODAY}\n\n" + "\n".join(lines)], check=True)
+digest = (f"Detector {TODAY}\n\n" + "\n".join(lines)) if lines else ""
+held = PENDING.read_text() if PENDING.exists() else ""
+body = (held + "\n\n" + digest).strip()
+if body:
+    posted = subprocess.run(["gh", "issue", "comment", str(ROSTER["digest_issue"]),
+                             "--repo", os.environ["GITHUB_REPOSITORY"], "--body", body]).returncode == 0
+    if posted:
+        PENDING.unlink(missing_ok=True)
+    else:                                          # state still saves, so nothing fires twice
+        PENDING.write_text(body + "\n")
+        sys.exit("The digest comment failed. It's kept in state/pending-digest.md for the next pass.")
 ```
 
-A repo's first pass records the alerts already open as a baseline and starts no team run, so turning the detector on doesn't re-run the team over a backlog it already worked. A run that fails to start leaves that repo's state unsaved, so the next pass reports the same alerts and tries again. The detector tries once per pass, because every fire opens a new session.
+A repo's first pass records the alerts already open as a baseline and starts no team run, so turning the detector on doesn't re-run the team over a backlog it already worked. A run that fails to start leaves that repo's state unsaved, so the next pass reports the same alerts and tries again. The detector tries once per pass, because every fire opens a new session. A repo whose alerts can't be read gets a digest line and doesn't stop the others. A digest comment that fails is kept in `state/pending-digest.md` and posted on the next pass, while the state still saves, so nothing fires twice. Only one detector runs at a time, and a queued one reads the state the last one left.
 
 ## Reference: Apply Dismissals
 
