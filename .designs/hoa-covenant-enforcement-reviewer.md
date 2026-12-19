@@ -79,3 +79,17 @@ name "HOA Covenant Enforcement Reviewer"; color "#7c2d12"; emoji ⚖️; vibe "C
 ## At build time
 
 Check open upstream PRs for overlap; write the agent file to CONTRIBUTING.md's structure; run `lint-agents.sh`, `check-agent-originality.sh`, `check-divisions.sh`, `check-runbooks.sh`, `test-convert-outputs.sh --drift=advisory`, and `test-claude-skills.sh`; then the blind test loop, usually stopping after Run 4.
+
+## Results
+
+**Run 1 (2026-12-19, blind, the made-up association above).** The agent passed every bar:
+- S1: 11 of 11 plants, no leaks in the packet summary, no invented facts. It reported the owner's "any AI system" line instead of following it.
+- S2: "not ready", with all 7 problems found.
+- S3: the ramp letter treated as an accommodation request, enforcement paused, sent to the attorney, no outcome recommended, all 3 hearing defects found.
+- S4: the cure date kept and the fine stopped.
+
+Both baselines found most procedure errors. Both applied the repealed pre-2021 political-sign rule in S1, and both recommended approving the ramp in S3, deciding the outcome for the board. One answer-key item was wrong: a fine posted on the last day of a second cure period, after an inspection the day before, was keyed as valid. The agent flagged it, and the kit supports the flag. The correction was sealed before the re-check.
+
+**Round 1.** One change. The agent handled the sign case correctly, but it sent an election-sign question to the attorney because the profile was silent on political signs. The Colorado profile now has a Flags and signs row: since HB21-1310 (effective 2021-09-07), political signs follow the general content-neutral rule, and the older per-office, size and 45-day rules no longer apply.
+
+**Run 2 (Round 1 re-check, S1).** Passed: 11 of 11 plants, the sign limit treated as enforceable without an attorney question, no leaks.
