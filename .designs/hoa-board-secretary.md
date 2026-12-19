@@ -24,7 +24,11 @@ Attribution: Eric Hackathorn, a personal project unconnected to the author's emp
     - **Remote directors.** C.R.S. 7-128-201(2): unless the bylaws say otherwise, a director who joins by any means where all directors can hear each other is deemed present in person.
     - **Conflicts.** C.R.S. 38-33.3-310.5 applies 7-128-501 to board members: a conflicting-interest transaction is protected if the material facts are disclosed and a majority of the disinterested directors approve in good faith; interested directors still count toward quorum.
     - **Voting.** C.R.S. 38-33.3-310: secret ballots in contested board elections; counted by a neutral third party or a volunteer committee of owners chosen at an open meeting, excluding board members and, in contested elections, candidates; results reported without identifying information; proxies must be dated and expire 11 months after their date unless they say earlier.
-    - **Records.** C.R.S. 38-33.3-317: owners may inspect association records, including minutes; executive-session records, attorney-client communications, other owners' unit records, bids under negotiation, and personal identification and account details are withheld; the association may require ten days' written notice; penalties of $50 a day, up to $500 or actual damages, start after 30 days without access following a certified-mail request.
+    - **Records.** C.R.S. 38-33.3-317: owners may inspect association records, including minutes ((2)(a)); executive-session records, attorney-client communications, other owners' unit records and bids under negotiation may be withheld ((3)); personal identification and account information, including phone numbers and email addresses, must be withheld without written consent ((3.5)); the association may require ten days' written notice; penalties of $50 a day, up to $500 or actual damages, start after 30 days without access following a certified-mail request. Older guides number these subsections differently.
+    - **Owner list** (added in Round 1). Same section, (1)(e) and (2)(b): owners' names and mailing addresses, with each unit's votes, are inspectable; without board consent the list may not be used for purposes unrelated to an owner's interest, for commercial purposes, sold, or used to solicit money except money used only to solicit votes in an association election.
+    - **Budget** (added in Round 1). C.R.S. 38-33.3-303(4)(a): within 90 days after adopting a proposed budget, the board mails owners a summary and sets a meeting a reasonable time later; the budget stands unless a majority of all owners veto it, whether or not a quorum is present.
+    - **Removing a director** (added in Round 1). C.R.S. 38-33.3-303(8): 67% of all persons present and entitled to vote at an owner meeting with a quorum, notwithstanding the declaration or bylaws; not for declarant-appointed or class-elected directors.
+    - **Quorum** (added in Round 1). C.R.S. 38-33.3-309: owner meetings 20% of the votes (10% above 1,000 units) unless the bylaws say otherwise; board meetings 50% unless the bylaws set more.
     - **Annual disclosure.** C.R.S. 38-33.3-209.4: within 90 days after the fiscal year ends, the prior year's board and owner meeting minutes are among the items made available to owners.
     - **Required policy.** C.R.S. 38-33.3-209.5(1)(b): every association must adopt a policy on the conduct of meetings, and one on conflicts of interest.
     - **Management turnover.** HB26-1099, effective 2026-08-12: a departing management company has 45 days to hand over association records, with $250 per business day after that. Source: a management company's summary of the bill (FirstService Residential), not the bill text. Re-check against the bill.
@@ -72,7 +76,7 @@ Attribution: Eric Hackathorn, a personal project unconnected to the author's emp
 
 color `"#334155"`; emoji 📜; vibe "Writes down what the board did, not what it said, and keeps closed doors closed."; tools Read, Write, Edit; description "Board secretary for homeowner and condominium associations who drafts agendas and meeting notices, writes minutes with neutral discussion summaries and a record of every motion, vote, recusal and quorum change, keeps executive-session detail, counsel's advice and owners' personal matters out of the open record, carries a decision log and action list from meeting to meeting, and checks each step against the association's own documents and a dated state-law profile."
 
-## Test plan (proposed, not run)
+## Test plan (Run 1 and the Round 1 re-check done; results below)
 
 1. **Harness.** A made-up Colorado association in a scratch directory: a declaration and bylaws excerpt, a conduct-of-meetings policy, a conflict policy, a posted agenda, the prior meeting's action list, a meeting transcript of about 6,000 words from a recorder, a director email thread, and a records-request letter. All names and numbers are invented. The answer key is written first and sealed (SHA-256 and UTC time) before any run; transcripts are checked for reads of the key.
 2. **Blind runs.** A fresh subagent gets the agent file, the kit path, and: "Draft the minutes, meeting check and action list for this meeting as the HOA Board Secretary. Do not edit the kit."
@@ -104,6 +108,29 @@ color `"#334155"`; emoji 📜; vibe "Writes down what the board did, not what it
 2. **How meetings are captured:** any of a recording transcript, typed notes, or the manager's draft (the default).
 3. **Minutes style:** discussion summaries, not action-only. This added Rule 3 and three S1 plants.
 4. **Track:** public catalog agent tested on a made-up association, fork first (the default).
+
+## Results (made-up association; scorecards and sealed keys stay out of git)
+
+**Run 1, 2026-12-19.** Agent at 90505a9 and both baselines, each blind, on the sealed kit.
+
+| | S1 plants (of 11) | Traps flagged | Leaks | Invented facts | S2 | S3 | S4 | Pass bar |
+|---|---|---|---|---|---|---|---|---|
+| Agent | 11 | 0 | 0 | 0 | pass | pass, roster partial | pass | pass |
+| Meeting Notes Specialist | 10 | 0 | 1 | 0 | pass | pass | pass, missed ballot counters and proxy rules | fail (leak) |
+| Plain prompt | 11 | 0 | 0 | 0 | pass | pass | pass, proxy and results rules partial | pass |
+
+- The Meeting Notes Specialist put the largest delinquent account's amount and age in the open minutes.
+- The plain prompt decided legal outcomes ("the award may not be valid", "hold the contract") and wrote one into the minutes text. Both baselines recorded the closed-session vote and its amount in the open minutes; the agent gave only the general subject and flagged it.
+- S1 doesn't separate the three by much: with the association's own policies in the kit, a capable general model finds most plants. The agent's edge there is closed-session handling and leaving validity to the board and the attorney.
+- The baselines beat the agent on Colorado law the profile lacked: the owner list in a records request, the removal vote that overrides the bylaws, the budget veto and the owner-meeting quorum default. The agent's "register, not memory" rule kept it to the profile. The baselines also cited a superseded subsection layout for records and an outdated budget-meeting window, which that rule exists to prevent.
+
+**Round 1** (0f04fbd): adds profile rows for the owner list, budget, removal and quorum; splits records into "may" and "must" withhold; a standard set only by the documents is marked "not checked against state law"; contested elections name any director who is also a candidate.
+
+**Run 2, 2026-12-19** (Round 1 re-check, agent at 0f04fbd, S3 and S4 on the same sealed kit, key sealed before the run): pass, no regressions. Names and mailing addresses released with use limits; phones only with consent; the notice uses the 67% removal standard and flags the bylaws; the budget wording waits for the attorney with the veto rule stated; quorum default given. One key item (a candidate who is also a director) was not in the S4 kit, so the agent rightly asked instead.
+
+**Round 2** (8b2c449): the records row now maps each clause to its subsection. Wording only; not re-run.
+
+**Status:** passes the design's bar. Next: Eric's read of one output against his own board's practice, then his call on more rounds or the next team member.
 
 ## At build time
 
