@@ -1,6 +1,6 @@
 # Design: HOA Board Support (team)
 
-Attribution: Eric Hackathorn, a personal project unconnected to the author's employment, so not a U.S. Government work. Design on `claude/project-thread-uxf8lr`; each agent is built on its own `personal/<name>` branch.
+Attribution: Eric Hackathorn, a personal project unconnected to the author's employment, so not a U.S. Government work. Design and build on `claude/project-thread-uxf8lr`, the one branch this work's cloud sessions can push to; later members may get their own `claude/<topic>` or `personal/<name>` branch.
 
 A standing team that helps a homeowner or condominium association's volunteer board and its management company with the paperwork that carries legal risk: meetings and minutes, covenant enforcement, and the association's money. Every member drafts; a director or the manager decides and sends.
 
@@ -22,7 +22,7 @@ A standing team that helps a homeowner or condominium association's volunteer bo
 
 | Member | Status | Job on the team |
 |---|---|---|
-| HOA Board Secretary | New, build first (`hoa-board-secretary.md`) | Agendas, notices, action minutes, executive-session hygiene, decision log, action list, records-request checks |
+| HOA Board Secretary | Built and blind-tested (`hoa-board-secretary.md`) | Agendas, notices, minutes with discussion summaries, executive-session hygiene, decision log, action list, records-request checks |
 | Covenant Enforcement Reviewer | New, build second | Checks each violation or collection case against the fines policy and state notice, cure and hearing rules; drafts the next notice or a hearing packet |
 | Association Treasurer | New, build third | Reviews the manager's monthly financial package, keeps the budget calendar, compares reserve contributions with the reserve study |
 | Bid and Contract Analyst | New, later | Scope of work, bid leveling, insurance certificates, contract terms; insurance renewals fold in at first |
@@ -65,3 +65,4 @@ Real association names, owners, balances, violation histories, managers, contact
 ## Status
 
 - 2026-12-19: catalog survey done (private doc); Eric chose to start. Board Secretary design drafted in `hoa-board-secretary.md`.
+- 2026-12-19: Board Secretary built (`specialized/specialized-hoa-board-secretary.md`); passed Run 1 and the Round 1 re-check on a made-up association. Results in its design.
