@@ -201,6 +201,6 @@ A request tied to a disability may change what the association can require, and 
 | Agent | Send them | Expect back |
 |-------|-----------|-------------|
 | HOA Board Secretary | Hearing outcomes and referral votes, by case number | The minutes entry and the decision ID |
-| Association Treasurer (planned) | Ledger corrections and payment plans | The updated account and the budget effect |
+| HOA Treasurer | Ledger corrections and payment plans | The updated account and the budget effect |
 | Legal Document Review | The collection agency's or attorney's engagement terms | Clauses flagged for review |
 | The association's attorney (a person) | Every "for the attorney" item, every accommodation request, and anything past referral | Legal judgment, which no agent provides |
