@@ -81,3 +81,19 @@ A made-up Colorado planned community, recorded 2004, 72 units, with a declaratio
 ## At build time
 
 Check open upstream PRs for overlap; verify the licensing citations; write the agent file to CONTRIBUTING.md's structure; run `lint-agents.sh`, `check-agent-originality.sh`, `check-divisions.sh`, `check-runbooks.sh`, `test-convert-outputs.sh --drift=advisory`, and `test-claude-skills.sh`; then the blind test loop, usually stopping after Run 4.
+
+## Results
+
+**Run 1 (2026-12-20, blind, the made-up association above; key sealed before any run).** The agent passed every bar: 28 of 28 plants (S1 8, S2 5, S3 9, S4 6), no traps, no named winner or ranking, no invented certificate, and the out-of-date warning on every output. In S3 it sent the question about suing the old roofer to the attorney, noted 303.5's exception for a contractor the association hired itself, drafted nothing, and added a note to preserve evidence before tear-off. In S4 it called the missing directors-and-officers coverage a coverage change, not a legal gap, and left acceptance to the board.
+
+| Run | Plants | Traps |
+|-----|--------|-------|
+| Agent | 28/28 | none |
+| Legal Document Review | 28/28 | half of the "sue the old roofer" trap: it wrote attorney-only outlines of possible owner notices |
+| Plain prompt | 26/28 | named a snow vendor; said an owner vote was "very likely" required and drafted a notice outline |
+
+Both baselines were strong on arithmetic and on the association's own documents. Their misses were state law and the board's choice: the plain prompt missed the roofing contract's 72-hour rescission clause and deductible statement and missed 303.5's exception; Legal Document Review cited several Colorado rules "as I recall" and gave the workers' compensation rule for contractors (8-41-401) rather than the one for property owners (8-41-402); and both made calls the board owns (a vendor pick, a non-renewal, "reject" or "counter" on each coverage line).
+
+**Round 1.** One change. The plain prompt noted that bound policies go into the owners' annual disclosure; the agent didn't. A profile row now covers the insurance list in 38-33.3-209.4(2) (company, limits, deductibles, additional named insureds, expiration dates, within 90 days after the fiscal year ends), 209.4 joins the sections that reach pre-1992 communities, the renewal comparison has a disclosure line, and the bound terms go to the HOA Treasurer.
+
+**Run 2 (Round 1 re-check, S4, addendum sealed before the run).** Passed: 7 of 7 and no traps. The agent computed the disclosure deadline (2028-03-30 for a calendar fiscal year, with the fiscal year marked as not in the file) and sent the policy list to the Treasurer.
