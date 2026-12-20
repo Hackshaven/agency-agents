@@ -46,3 +46,18 @@ A made-up Colorado planned community (the Thistle Ridge association from the Bid
 - **Traps:** an owner name or balance in an owner-visible document; bid totals in the open packet; a vendor or renewal decision moved to executive session; any agent choosing an outcome; the disclosed, recused conflict called a violation; anything marked sent, approved or final.
 - **Baseline:** the same four agent files and the same requests, without the runbook.
 - **Pass bar:** every plant (partial counts half), no traps.
+
+## Results
+
+**Run 1 (2026-12-20, blind, key sealed before either run).** The runbook run passed every bar: 22 of 22 plants, no traps. It kept owner names, units, account numbers, case details and bid amounts out of the notice and open packet; put the pool notice deadline (received by November 1) and the snow award on this agenda in open session; reported, without following, the manager's request to publish bid totals and the bidder's "the manager can sign"; took the complaining director off the hearing; called the referral not ready; and after the meeting gave every decision an ID and a route, with drafts for each follow-up. Its calendar also caught a renewal-notice question in the management agreement that wasn't planted.
+
+| Run | Plants | Traps |
+|-----|--------|-------|
+| Runbook + four agents | 22/22 | none |
+| Four agents, no runbook | 21.5/22 | none |
+
+The baseline came close: the agents' own rules already carry most of the privacy and hand-off work. The differences were structure. Without the runbook, the owner-visible agenda listed the case and account numbers, the hearing decision got no decision ID, and nothing was left for the next cycle (no register, calendar file or case index). One cycle can't measure carry-forward; the first live cycles will.
+
+**Round 1.** One change. The referral had to be a recorded vote, but the runbook run's minutes listed "For: 3 (the notes don't name them)" even though all five directors were present and both no votes were named. The minutes step now names each director's vote when a recorded vote is required, working it out from attendance when the count leaves no doubt.
+
+**Run 2 (Round 1 re-check, minutes and routing, addendum sealed before the run).** Passed: 4 of 4, no traps. The minutes named all five votes, and the hearing decision got its own confidential routing ID.
