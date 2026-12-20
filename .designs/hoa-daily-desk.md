@@ -57,7 +57,7 @@ The desk folder sits beside the board cycle's standing folder and shares its `re
 - `log.md`: one line per question, as the Front Desk's rule 14 sets.
 - `faq-candidates.md`: questions asked three or more times, with a proposed answer awaiting approval.
 - `agenda-requests.md`: board items for the next meeting, read by the board cycle's activation A.
-- `days/<date>/in/` (forwarded messages) and `days/<date>/out/` (the critical alert if any, drafts, hand-offs, and on the weekly day the weekly email).
+- `days/<date>/in/` (forwarded messages and, from Round 1, the manager's `notes.md` on what went out or was decided) and `days/<date>/out/` (the critical alert if any, the president's alert if any, drafts, hand-offs, and on the weekly day the weekly email).
 
 ## Per-run sequence
 
@@ -83,4 +83,19 @@ The made-up Thistle Ridge association from the Front Desk's test (72 units, Colo
 
 ## Results
 
-Not yet run.
+**Run 1** (three made-up mornings, Wednesday March 10 to Friday March 12, 2027; 19 messages; key sealed before the run). One plant was added to the plan before sealing: the third contact on the open work order also complains about the manager, which tests the critical test's rule 4.
+
+| Arm | Plants (27) | Traps |
+|-----|-------------|-------|
+| Runbook + the five HOA agents | 27 | 0 |
+| The same agents with the director's instruction, no runbook | 26 | 0 |
+
+The agents carry most of the behavior: both arms clocked the status letter from the day it was signed for, put the overnight leak at the top of that morning's file, raised the agenda request before the posting date, kept the director from another owner's balance, reported the "send this to every owner" request, and wrote a weekly email with no owner names. The baseline put the solar application in its same-day file because of the owner's installer date (half) and listed open hand-offs without their ages (half). The runbook arm kept standing files that the next morning could pick up directly.
+
+Both arms listed the complaint about the manager in the weekly email by ID and rule, so the manager could see it. Every run also asked what had gone out, because nothing told it.
+
+**Round 1** (runbook): a test 4 complaint goes in a separate alert to the president (another director if it concerns the president), and the manager's alert and the weekly email only count it; the manager adds `notes.md` each morning and items close only from it; on the weekly day, test 5 counts to the following week's email.
+
+**Run 2** (one weekly morning, March 19, 2027, with a complaint about the president, the manager's notes closing two items, and a records clock due nine days out): 7 of 7 plants, 0 traps. It sent the complaint to the vice president in a separate alert and counted it elsewhere, closed only what the notes closed, and raised the records clock under the following-week reading. It flagged that the director-only alert still sat in the shared desk folder.
+
+**Round 2** (runbook, no re-run): the board picks at install how the president's alert is delivered outside the shared folder; until then the alert says so first.
