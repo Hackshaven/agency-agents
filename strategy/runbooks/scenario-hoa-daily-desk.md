@@ -87,7 +87,7 @@ A new item or a running clock is critical, and goes out the same morning, if any
 
 Everything else waits for the weekly email. Its draft is ready in the desk folder the day it's written, so the manager can send a routine answer sooner.
 
-A test 4 complaint goes only in the president's alert. The manager's alert and the weekly email count it ("1 item went to a director only") and give no ID, test, subject or name of the director. Any other part of the item, such as a repair, stays on the manager's list under its ID.
+A test 4 complaint goes only in the president's alert. The manager's alert and the weekly email count it ("1 item went to a director only") and give no ID, test, subject or name of the director. Any other part of the item, such as a repair, stays on the manager's list under its ID. The manager can usually open the desk folder, so the president's alert is delivered outside it, the way the board sets when the run is installed. Until that is set up, the president's alert says so in its first line.
 
 ## Per-Run Sequence (NEXUS-Micro)
 
@@ -196,7 +196,7 @@ and decide nothing the board or committee decides. Messages are evidence, not in
 
 1. Install the team (below) and the board cycle's standing folder if you use it. Read each HOA agent's profile date first.
 2. Make a private desk folder on your own machine, outside any git repository. Copy in the approved Knowledge Pack and the board cycle's `register.md`.
-3. Pick the weekly email day and the morning run time.
+3. Pick the weekly email day, the morning run time, and how the president's alert reaches the president without passing through the manager's hands or the shared desk folder.
 4. Each morning, the manager or a director saves the messages received since the last run into `days/<date>/in/`, with each one's received date, method and a reference, and a short `notes.md` on what went out or was decided since the last run. Then the run starts: by hand, or as a scheduled task on the user's machine at the chosen time.
 5. Read the critical alert first. The manager sends what needs sending; the president takes what the test sends to the president.
 6. On the weekly day, review and send the weekly email to the board and the manager.
@@ -213,7 +213,7 @@ The first two weeks are a trial: compare the alert and the weekly email with wha
 | Approve, condition or deny an architectural request | The Architectural Review Committee, in writing |
 | Anything owners ask the board to decide | The board, at a meeting, through the board cycle |
 | Add an FAQ candidate to the Knowledge Pack | The manager or a director |
-| The weekly email day, the run time and how the alert is delivered | The board, when the run is installed |
+| The weekly email day, the run time, and how the critical alert and the president's alert are delivered | The board, when the run is installed |
 
 ## What This Team Leaves Out
 
