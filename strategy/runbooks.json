@@ -466,6 +466,37 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "hoa-board-cycle",
+      "title": "HOA Board Meeting Cycle",
+      "mode": "NEXUS-Micro",
+      "duration": "Standing; two activations per board meeting",
+      "summary": "Runs a community association's four HOA agents through one board meeting: specialist drafts, one merged calendar so no deadline slips between meetings, an agenda and notice with separate open and executive packets, a privacy check before anything is posted, then draft minutes with every decision routed back to the agent that raised it. Drafts only; the board decides and the manager sends.",
+      "doc": "strategy/runbooks/scenario-hoa-board-cycle.md",
+      "roster": [
+        {
+          "group": "Every cycle",
+          "activation": "each board meeting",
+          "agents": [
+            "specialized-hoa-board-secretary",
+            "specialized-hoa-treasurer",
+            "specialized-hoa-covenant-enforcement-reviewer",
+            "specialized-hoa-bid-contract-analyst"
+          ]
+        },
+        {
+          "group": "As needed",
+          "activation": "a contract to sign, a packet cover, weather-dependent work, another language, or a large variance",
+          "agents": [
+            "legal-document-review",
+            "support-executive-summary-generator",
+            "earth-science-meteorologist",
+            "language-translator",
+            "finance-fpa-analyst"
+          ]
+        }
+      ]
     }
   ]
 }
