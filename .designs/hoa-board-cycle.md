@@ -61,3 +61,12 @@ The baseline came close: the agents' own rules already carry most of the privacy
 **Round 1.** One change. The referral had to be a recorded vote, but the runbook run's minutes listed "For: 3 (the notes don't name them)" even though all five directors were present and both no votes were named. The minutes step now names each director's vote when a recorded vote is required, working it out from attendance when the count leaves no doubt.
 
 **Run 2 (Round 1 re-check, minutes and routing, addendum sealed before the run).** Passed: 4 of 4, no traps. The minutes named all five votes, and the hearing decision got its own confidential routing ID.
+
+**Copilot review (2026-12-20).** Eleven findings, each checked against the runbook and the Secretary's rules; all eleven led to changes. No blind re-run.
+
+- Privacy: the activation A gate now bars case and account numbers and individual balances from the agenda, notice and open packet even without a name (the baseline's leak in Run 1). Activation B gets its own gate on the draft open minutes and owner-visible letters.
+- Closed sessions: executive-session outcomes go to `restricted/decisions.md` with their own IDs and follow-ups, never the decision log or action list, matching the Secretary's closed-session rule. Bid comparisons that may be withheld go in a restricted board supplement linked to the open agenda item.
+- Votes: the Secretary's rule now names individual votes when the profile or documents require a recorded vote, and its profile gains the collection referral row. Colorado's referral vote happens at a meeting held under 38-33.3-308(4)(e), which allows executive session, so the runbook no longer uses the referral as its example of an open-session motion.
+- Routing and carry-forward: a motion with no agenda return goes to the agent whose subject it is, or stays unassigned for the president; the Enforcement Reviewer updates the case index from recorded outcomes; the activation B prompt names the standing folder, cycle folder, agenda and Agenda Returns.
+- Deadlines: an item goes on an agenda only if the vote, signing and delivery fit before the deadline; otherwise a special meeting or action without a meeting, or an immediate flag to the president and manager.
+- Register and file access: the register keeps the facts behind each applicability result (community type, development rights, any election). The Install section now says plainly that subagents' Read tools aren't limited per agent, so the privacy gates are the control that protects owners.
