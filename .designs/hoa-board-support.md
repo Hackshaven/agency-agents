@@ -23,9 +23,9 @@ A standing team that helps a homeowner or condominium association's volunteer bo
 | Member | Status | Job on the team |
 |---|---|---|
 | HOA Board Secretary | Built and blind-tested (`hoa-board-secretary.md`) | Agendas, notices, minutes with discussion summaries, executive-session hygiene, decision log, action list, records-request checks |
-| Covenant Enforcement Reviewer | New, build second | Checks each violation or collection case against the fines policy and state notice, cure and hearing rules; drafts the next notice or a hearing packet |
-| Association Treasurer | New, build third | Reviews the manager's monthly financial package, keeps the budget calendar, compares reserve contributions with the reserve study |
-| Bid and Contract Analyst | New, later | Scope of work, bid leveling, insurance certificates, contract terms; insurance renewals fold in at first |
+| HOA Covenant Enforcement Reviewer | Built and blind-tested (`hoa-covenant-enforcement-reviewer.md`) | Checks each violation or collection case against the fines policy and state notice, cure and hearing rules; drafts the next notice or a hearing packet |
+| HOA Treasurer | Built and blind-tested (`hoa-treasurer.md`) | Reviews the manager's monthly financial package, keeps the budget calendar, compares reserve contributions with the reserve study |
+| HOA Bid and Contract Analyst | Built and blind-tested (`hoa-bid-contract-analyst.md`) | Scope of work, bid leveling, insurance certificates, contract terms; insurance renewals fold in at first |
 | Rules and ARC Reviewer | New, later | Public, generic version of the private resident-question and ARC skill |
 | Legal Document Review | Catalog | First-pass review of contracts, the management agreement and insurance policies, flagged for attorney review |
 | Executive Summary Generator | Catalog | Cover page for the board packet |
@@ -39,7 +39,8 @@ A standing team that helps a homeowner or condominium association's volunteer bo
 
 1. **Board Secretary.** It touches every meeting, and its decision log and action list feed the other two.
 2. **Covenant Enforcement Reviewer.** Highest legal exposure per case. Colorado rewrote enforcement and collections in 2022 (HB22-1137).
-3. **Association Treasurer.** Monthly work with large dollar stakes; the corporate finance agents don't know reserve funds or budget ratification.
+3. **HOA Treasurer.** Monthly work with large dollar stakes; the corporate finance agents don't know reserve funds or budget ratification.
+4. **HOA Bid and Contract Analyst.** Vendor contracts and insurance renewals carry the largest single commitments a board signs; the catalog's procurement agents assume a company buyer, not an owner-elected board with open meetings.
 
 ## Board cycle (runbook sketch)
 
