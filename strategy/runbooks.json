@@ -498,6 +498,34 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "hoa-daily-desk",
+      "title": "HOA Daily Desk",
+      "mode": "NEXUS-Micro",
+      "duration": "Standing; one run every morning, plus a weekly email",
+      "summary": "Runs the HOA Front Desk every morning over a community association's new messages, with the other HOA agents on call for hand-offs. A fixed six-part test sends emergencies, legal matters, press, complaints about the manager or a director, clocks that can't wait and board items with a cutoff to the manager or president that morning; everything else is drafted, clocked from its received date and swept into one weekly email to the board and the manager. Drafts only for owners and outsiders.",
+      "doc": "strategy/runbooks/scenario-hoa-daily-desk.md",
+      "roster": [
+        {
+          "group": "Every run",
+          "activation": "each morning",
+          "agents": [
+            "specialized-hoa-front-desk"
+          ]
+        },
+        {
+          "group": "As needed",
+          "activation": "a hand-off from the Front Desk: records or meeting procedure, money, an owner's own case, a vendor or insurance question, or another language",
+          "agents": [
+            "specialized-hoa-board-secretary",
+            "specialized-hoa-treasurer",
+            "specialized-hoa-covenant-enforcement-reviewer",
+            "specialized-hoa-bid-contract-analyst",
+            "language-translator"
+          ]
+        }
+      ]
     }
   ]
 }
