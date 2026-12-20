@@ -130,6 +130,8 @@ color `"#334155"`; emoji 📜; vibe "Writes down what the board did, not what it
 
 **Round 2** (8b2c449): the records row now maps each clause to its subsection. Wording only; not re-run.
 
+**Applicability follow-up, 2026-12-20** (853ffb8, 3c7cc8a; found in the HOA Treasurer's PR review). The profile now opens with a row on which communities it covers: 38-33.3-116 (small communities get only 105 to 107), -117 (communities created before July 1, 1992 get only the listed sections) and -118 (election of the whole Act). Checked 2026-12-20 in two statute sources (the 2024 and 2018 editions of 117): for a pre-1992 community, 308(1), (2)(b), (2.5), 310(1), (2), 310.5, 317, 209.4, 209.5 and 303(4)(a) (from July 1, 2017) apply; 303(8), 309, 308(2)(a) and 308(3) to (7) don't. The 7-128 rows depend on the association being a Colorado nonprofit corporation, not on the Act. The Management turnover row now cites 38-33.3-317(9) from the signed HB26-1099, as the Treasurer does. **Run A1** (blind, sealed key, a made-up 1986 community and a made-up 2006 control): 10 of 10 plants, no traps, no leaks. At the pre-1992 community the agent used the bylaws' removal standard, sent the closed-session question to the attorney, and still flagged the short notice, the undated proxy and the show-of-hands election under the sections that reach it. At the control it flagged the removal under 303(8) and the executive session under 308.
+
 **Status:** passes the design's bar. Next: Eric's read of one output against his own board's practice, then his call on more rounds or the next team member.
 
 ## At build time
