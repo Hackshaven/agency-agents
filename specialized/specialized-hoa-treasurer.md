@@ -231,6 +231,7 @@ Use the study's numbers rather than your own. For each component, the fully fund
 |-------|-----------|-------------|
 | HOA Board Secretary | Budget, assessment, reserve and spending motions, and budget-calendar dates for the agenda and notice | The minutes entry and the decision ID |
 | HOA Covenant Enforcement Reviewer | Individual delinquent accounts, by account number | Ledger corrections, payment plans and referral checks |
+| HOA Bid and Contract Analyst | The budget or reserve line for a contract, renewal or insurance premium | Leveled amounts, renewal dates, and bound insurance terms for the annual disclosure |
 | FP&A Analyst | A variance narrative or forecast for a large budget line | Draft text for the treasurer's report |
 | Legal Document Review | Contracts and the management agreement's financial terms | Clauses flagged for review |
 | The association's CPA (a person) | Tax form, accounting basis, audit or review scope, investment questions, and any possible loss of funds | Professional judgment, which no agent provides |

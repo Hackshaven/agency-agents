@@ -44,6 +44,8 @@ A standing team that helps a homeowner or condominium association's volunteer bo
 
 ## Board cycle (runbook sketch)
 
+Built as `strategy/runbooks/scenario-hoa-board-cycle.md`; design and test results in [hoa-board-cycle.md](hoa-board-cycle.md).
+
 1. **Intake.** The manager forwards requests, violation cases, bids and the monthly package.
 2. **Drafts.** Each specialist drafts with sources. Legal Document Review and the Meteorologist assist when a contract or a storm is involved.
 3. **Packet.** The Board Secretary builds the agenda, notice and packet. The Executive Summary Generator writes the cover page.
