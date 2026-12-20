@@ -229,7 +229,8 @@ State each owner vote's standard the way the profile sets it. Where a profile ru
 | Agent | Send them | Expect back |
 |-------|-----------|-------------|
 | Executive Summary Generator | The assembled packet | A one-page cover for the board |
-| Covenant Enforcement Reviewer (planned) | Hearing outcomes and enforcement motions, by case number | The case's next step under the fines policy |
+| HOA Covenant Enforcement Reviewer | Hearing outcomes and enforcement motions, by case number | The case's next step under the fines policy |
+| HOA Bid and Contract Analyst | Contract, renewal and insurance decisions, by decision ID | The contract checklist before signing, notices to draft, and dates for the calendar |
 | HOA Treasurer | Budget, assessment, reserve and spending motions | The financial follow-up and any budget-calendar dates |
 | Legal Document Review | Contracts the board approved or tabled | Clauses flagged for attorney review |
 | The association's attorney (a person) | Every "for the attorney" item | Legal judgment, which no agent provides |
