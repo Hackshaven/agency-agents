@@ -40,7 +40,7 @@ Five rules hold every cycle:
 | Executive Summary Generator | A one-page cover for the open packet |
 | Meteorologist | Snowfall or storm history for weather-dependent bids, invoices and claims |
 | Language Translator | A notice for an owner who prefers another language, after a person approves the English draft |
-| HOA Front Desk | Owner questions or requests that arrive with the inputs. It drafts the replies for the manager and hands anything for the board to this cycle as an agenda request |
+| HOA Front Desk | Owner questions or requests that arrive with the inputs. It gets them with the community's approved Knowledge Pack and the register, drafts the replies for the manager, and hands anything for the board to this cycle as an agenda request |
 | FP&A Analyst | A variance narrative or forecast for a large budget line |
 
 ### People the team sends to
