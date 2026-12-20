@@ -72,6 +72,20 @@ Each run starts fresh, so the desk's memory lives in a standing folder beside th
 
 Each day gets `days/<date>/in/` (forwarded messages, each with its received date, method and the forwarder's reference, plus `notes.md`: the manager's note on what went out or was decided since the last run) and `days/<date>/out/` (the critical alert if any, the president's alert if any, drafts, hand-offs, and on the weekly day the weekly email).
 
+The out folder uses fixed file names, so a person or a delivery step always knows where to look. A file that isn't needed that day isn't written; a missing alert means there is nothing to send.
+
+| File in `days/<date>/out/` | Holds | For |
+|----------------------------|-------|-----|
+| `critical-alert.md` | The critical alert, only when something is critical | The manager, and the president for tests 2, 3 and 6 |
+| `president-alert.md` | The test 4 alert, only when there is one | The president, or the director its first line names when the complaint concerns the president |
+| `president-drafts.md` | The holding reply for the test 4 item | The same person as `president-alert.md` |
+| `drafts.md` | Every other draft reply, each under its item ID | The manager only |
+| `handoff-<agent>.md` | Each specialist's answer, for example `handoff-treasurer.md` | The lead and the manager |
+| `weekly-email.md` | The weekly email, on the weekly day | The board and the manager |
+| `run-notes.md` | The lead's notes on each step | The next run |
+
+The first line of each alert names who it is for. Drafts in `drafts.md` and `president-drafts.md` are for a person to review and send; a delivery step never sends them on.
+
 ## The Critical Test
 
 A new item or a running clock is critical, and goes out the same morning, if any of these holds:
