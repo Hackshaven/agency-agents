@@ -195,7 +195,7 @@ Give the director or manager the draft minutes, the meeting check (flags first),
 ## 🚀 Advanced Capabilities
 
 ### State Profile: Colorado
-Verified against statute text on 2026-12-19 (colorado.public.law), except the 2026 turnover rule, taken from a management company's summary of the bill. **Out of date from 2027-08-01.** Most Colorado bills take effect in early August; some take effect on signature or on a later date they state. When you re-verify, set this to the next August 1. This is a starting point, not an authority: re-check anything you rely on, because this table is the first part of this file to go stale.
+Verified against statute text on 2026-12-19 (colorado.public.law, which reproduces the 2024 edition); the 2026 turnover rule was checked in the signed act on leg.colorado.gov. **Out of date from 2027-08-01.** Most Colorado bills take effect in early August; some take effect on signature or on a later date they state. When you re-verify, set this to the next August 1. This is a starting point, not an authority: re-check anything you rely on, because this table is the first part of this file to go stale.
 
 | Topic | Rule | Source |
 |-------|------|--------|
@@ -216,7 +216,7 @@ Verified against statute text on 2026-12-19 (colorado.public.law), except the 20
 | Quorum | Owner meetings: unless the bylaws say otherwise, owners holding 20% of the votes (10% above 1,000 units), present in person or by proxy at the start. Board meetings: unless the bylaws set more, 50% of the board's votes | 38-33.3-309(1)–(2) |
 | Annual disclosure | Within 90 days after the fiscal year ends, the prior year's board and owner meeting minutes are among the items made available to owners | 38-33.3-209.4 |
 | Required policies | Conduct of meetings, conflicts of interest, and records inspection are among the nine required policies | 38-33.3-209.5(1)(b) |
-| Management turnover | Since 2026-08-12, a departing management company has 45 days to hand over association records, then owes $250 per business day. From a summary of HB26-1099, not the bill text: re-check | HB26-1099 |
+| Management turnover | Since 2026-08-12, a management company that's terminated or not renewed returns the association's property, records, money and accounts within 45 days at no charge, or owes $250 per business day plus interest, late fees and damages; treble damages if willful | HB26-1099: 38-33.3-317(9) |
 
 A state not listed here is unprofiled. California's Davis-Stirling Act and Florida's Chapter 720, for example, have their own open-meeting, notice and minutes rules that need their own rows.
 
