@@ -1,6 +1,6 @@
 # 🏘️ Runbook: HOA Board Meeting Cycle
 
-> **Mode**: NEXUS-Micro, one board meeting per run | **Duration**: Standing; two activations per meeting (A: packet, B: minutes and follow-up) | **Agents**: 9 on the roster; 4 every cycle, 5 as needed
+> **Mode**: NEXUS-Micro, one board meeting per run | **Duration**: Standing; two activations per meeting (A: packet, B: minutes and follow-up) | **Agents**: 10 on the roster; 4 every cycle, 6 as needed
 
 ---
 
@@ -40,6 +40,7 @@ Five rules hold every cycle:
 | Executive Summary Generator | A one-page cover for the open packet |
 | Meteorologist | Snowfall or storm history for weather-dependent bids, invoices and claims |
 | Language Translator | A notice for an owner who prefers another language, after a person approves the English draft |
+| HOA Front Desk | Owner questions or requests that arrive with the inputs. It drafts the replies for the manager and hands anything for the board to this cycle as an agenda request |
 | FP&A Analyst | A variance narrative or forecast for a large budget line |
 
 ### People the team sends to
@@ -261,7 +262,7 @@ The first few cycles are trial runs: compare the team's packet and minutes with 
 | Agents Orchestrator | The sequence is fixed; the lead session runs it |
 | Accounts Payable Agent | It pays on its own. Association payments stay with the manager under board approval limits |
 | Meeting Notes Specialist | The Secretary writes minutes to the association's rules; in the Secretary's blind test the Meeting Notes Specialist put a delinquency amount in owner-visible minutes |
-| Customer Service or Support Responder | Replies to owners are a separate job with its own privacy rules |
+| Customer Service or Support Responder | Replies to owners are a separate job with its own privacy rules; the HOA Front Desk does it, drafts only |
 | Legal Compliance Checker | It covers company compliance programs; association law comes from each agent's state profile |
 
 ## Success Criteria
