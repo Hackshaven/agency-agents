@@ -487,13 +487,14 @@
         },
         {
           "group": "As needed",
-          "activation": "a contract to sign, a packet cover, weather-dependent work, another language, or a large variance",
+          "activation": "a contract to sign, a packet cover, weather-dependent work, another language, a large variance, or owner questions in the inputs",
           "agents": [
             "legal-document-review",
             "support-executive-summary-generator",
             "earth-science-meteorologist",
             "language-translator",
-            "finance-fpa-analyst"
+            "finance-fpa-analyst",
+            "specialized-hoa-front-desk"
           ]
         }
       ]
