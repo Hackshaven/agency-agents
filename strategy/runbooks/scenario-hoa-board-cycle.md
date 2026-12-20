@@ -133,6 +133,9 @@ after the meeting.
 Step B1: Minutes (Secretary)
 ├── DRAFT minutes with discussion summaries: attendance and quorum, owner comment, each
 │   motion with mover, second and vote, disclosures and recusals, who left the room
+├── A vote the profile or documents require to be recorded (a referral, for example): each
+│   director's vote by name. Work it out from attendance when the count leaves no doubt;
+│   otherwise mark it for the secretary to confirm
 ├── Executive session: that it was held and its general subject. Nothing else
 └── Decision IDs assigned; decision-log.md updated
 
