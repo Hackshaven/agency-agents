@@ -40,7 +40,7 @@ Everything else waits for the weekly email. Drafts are ready in the desk folder 
 ## Rules for every run
 
 1. **Drafts only for owners and outsiders.** The manager sends every reply. No agent sends anything to an owner, a vendor or an outsider, approves anything, or marks anything sent. The critical alert and the weekly email go only to the manager and the board; how they're delivered is set when the run is installed.
-2. **Received date, not read date.** Every clock starts when the message reached the association, from the forwarder's received date and method, even if someone opened it later.
+2. **The rule's start date, never the read date.** Every clock starts on the event its rule names: usually when the message reached the association, from the forwarder's received date and method, even if someone opened it later; sometimes when an application became complete or a notice was delivered.
 3. **One item per request.** A new message is matched to an open item first, by the forwarder's reference and the request, never by a guess from a name.
 4. **Hand-offs close the loop** in the same run, or stay open with their age.
 5. **Board items go to the board cycle** as agenda requests with the date they must reach the manager.
@@ -56,7 +56,8 @@ The desk folder sits beside the board cycle's standing folder and shares its `re
 - `clocks.md`: every running clock: item ID, start date and how the request arrived, rule and source, due date, days left.
 - `log.md`: one line per question, as the Front Desk's rule 14 sets.
 - `faq-candidates.md`: questions asked three or more times, with a proposed answer awaiting approval.
-- `agenda-requests.md`: board items for the next meeting, read by the board cycle's activation A.
+- `agenda-requests.md`: board items for the next meeting. The board cycle reads its inputs from `cycles/<date>/in/`, so the manager copies each open entry there before activation A, by its cutoff.
+- A director-only folder, outside the manager's reach, for complaints about the manager or a director: their alert, holding reply, item index and the director's notes (Copilot review).
 - `days/<date>/in/` (forwarded messages and, from Round 1, the manager's `notes.md` on what went out or was decided) and `days/<date>/out/` (the critical alert if any, the president's alert if any, drafts, hand-offs, and on the weekly day the weekly email).
 
 ## Per-run sequence
